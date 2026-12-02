@@ -11,6 +11,13 @@ using UnityEditor;
 namespace uLipSync
 {
 
+public enum MfccDataPitchType
+{
+    Normal,
+    High,
+    Low
+}
+
 [System.Serializable]
 public struct MfccCalibrationData
 {
@@ -23,6 +30,7 @@ public struct MfccCalibrationData
 public class MfccData
 {
     public string name;
+    public MfccDataPitchType pitchType = MfccDataPitchType.Normal;
     public List<MfccCalibrationData> mfccCalibrationDataList = new List<MfccCalibrationData>();
     public NativeArray<float> mfccNativeArray;
 
